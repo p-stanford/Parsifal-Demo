@@ -1,0 +1,40 @@
+# Parsifal Studio
+
+Electron desktop distribution for Parsifal Studio.
+
+## Install
+
+Download the latest macOS, Windows, or Linux installer for your CPU
+architecture from the project
+[GitHub Releases](https://github.com/ParsifalCorp/parsifal-studio/releases/latest).
+
+The desktop app bundles the Web UI runtime and launches it locally from the
+native shell app.
+
+## Data directories
+
+Parsifal Agent data is stored in the same platform-specific location as native
+Parsifal installs:
+
+- Windows: `%LOCALAPPDATA%\parsifal` (falls back to `%APPDATA%\parsifal`)
+- macOS/Linux: `~/.hermes`
+
+The desktop wrapper's own Web UI state is stored separately in
+`~/.parsifal-web-ui` unless `PARSIFAL_WEB_UI_HOME` is set.
+
+## China mirror environment
+
+These mirrors are optional and are not required in CI:
+
+```sh
+export NPM_CONFIG_REGISTRY=https://registry.npmmirror.com
+export ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/
+export ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/
+```
+
+If GitHub release downloads are slow, `fetch-python.mjs` can also use a compatible
+python-build-standalone release mirror:
+
+```sh
+export PBS_BASE_URL=https://github.com/astral-sh/python-build-standalone/releases/download
+```
